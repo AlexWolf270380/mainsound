@@ -1,0 +1,154 @@
+:root {
+  --bg: #f3efe6;
+  --paper: #fffdf8;
+  --ink: #1b1916;
+  --muted: #5e584e;
+  --line: #e3dac8;
+  --accent: #0c5c56;
+  --accent-ink: #f4fffc;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  font-size: 1.05rem;
+}
+
+a { color: var(--accent); }
+
+a:hover { text-decoration: none; }
+
+a:focus-visible,
+.button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.wrap {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 3rem;
+}
+
+header.site {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+header.site nav,
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 1rem;
+}
+
+header.site nav a,
+footer nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+header.site nav a:hover,
+footer nav a:hover { color: var(--accent); }
+
+h1 {
+  font-size: 2rem;
+  line-height: 1.15;
+  margin: 0 0 0.35rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin: 2rem 0 0.5rem;
+}
+
+h3 {
+  font-size: 1.05rem;
+  margin: 1.25rem 0 0.35rem;
+}
+
+p { margin: 0.55rem 0; }
+
+.sub { color: var(--muted); margin: 0; }
+
+.ru { margin-top: 0.35rem; }
+
+.by { margin-top: 0.85rem; }
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.1rem 1.15rem;
+  margin: 1rem 0;
+}
+
+.price {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0.15rem 0 0.35rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+
+.button {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--accent-ink);
+  text-decoration: none;
+  padding: 0.7rem 1.05rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.button.secondary {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.button:hover { filter: brightness(1.08); }
+
+ul { margin: 0.4rem 0; padding-left: 1.2rem; }
+
+li { margin: 0.35rem 0; }
+
+.note { color: var(--muted); font-size: 0.95rem; }
+
+footer {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 36rem) {
+  h1 { font-size: 1.7rem; }
+  .actions { flex-direction: column; }
+  .button { text-align: center; }
+}
