@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>隐私政策 — MainSound (ГлавныйЗвук)</title>
+  <meta name="description" content="MainSound 如何处理试用哈希、许可证代码、Paddle 付款以及网站上的可选反馈。应用不录制音频，也不出售个人数据，网站不设置 cookie。">
+  <link rel="canonical" href="https://alexwolf270380.github.io/mainsound/zh/privacy.html">
+  <link rel="alternate" hreflang="en" href="https://alexwolf270380.github.io/mainsound/privacy.html">
+  <link rel="alternate" hreflang="ru" href="https://alexwolf270380.github.io/mainsound/ru/privacy.html">
+  <link rel="alternate" hreflang="uk" href="https://alexwolf270380.github.io/mainsound/uk/privacy.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://alexwolf270380.github.io/mainsound/zh/privacy.html">
+  <link rel="alternate" hreflang="x-default" href="https://alexwolf270380.github.io/mainsound/privacy.html">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a class="brand" href="index.html">MainSound</a>
+      <nav>
+        <a href="index.html">产品</a>
+        <a href="terms.html">条款</a>
+        <a href="privacy.html">隐私</a>
+        <a href="refund.html">退款</a>
+        <a href="feedback.html">反馈与建议</a>
+      </nav>
+    </header>
+    <nav class="langs" aria-label="语言">
+      <a href="../ru/privacy.html" hreflang="ru" lang="ru">Русский</a>
+      <span aria-hidden="true">|</span>
+      <a href="../uk/privacy.html" hreflang="uk" lang="uk">Українська</a>
+      <span aria-hidden="true">|</span>
+      <a href="../privacy.html" hreflang="en" lang="en">English</a>
+      <span aria-hidden="true">|</span>
+      <span lang="zh-CN" aria-current="page">中文</span>
+    </nav>
+
+    <main>
+      <h1>隐私政策</h1>
+      <p class="sub">MainSound (ГлавныйЗвук)，VYCanisMajoris。最后更新于 2026 年 12 月 14 日。</p>
+      <p class="note">如有歧义，以英文版本为准。</p>
+
+      <h2>我们是谁</h2>
+      <p>MainSound 由 VYCanisMajoris 发布。本政策描述 Android 应用和本网站。联系方式：<a href="mailto:aw0682282868@gmail.com">aw0682282868@gmail.com</a>。</p>
+
+      <h2>应用发送什么</h2>
+      <p>应用不会发送您的原始 Android 标识符（<code>ANDROID_ID</code>）、您的姓名、您的电子邮箱或任何音频。它不包含分析或跟踪库。当配置了许可证服务器地址时，其请求中唯一的应用数据是在设备上由 <code>ANDROID_ID</code> 派生的两个标识符。如果未配置服务器地址，应用不会发出这些请求。</p>
+
+      <h3>试用检查</h3>
+      <p>为固定免费的 24 小时试用，应用发送 <code>POST /trial</code>，JSON 正文为 <code>{"device":"&lt;64 hex characters&gt;"}</code>。该值是包含 <code>ANDROID_ID</code> 的字符串的 SHA-256 摘要。它不是 <code>ANDROID_ID</code> 本身，也不是屏幕上显示的设备代码。我们的 Cloudflare Worker 存储该摘要以及首次看到它的时间，并回复该时间和当前时间。该摘要不会被出售，也不会用于在其他产品中识别您。</p>
+
+      <h3>许可证交付</h3>
+      <p>应用中显示的代码（分组 <code>XXXX-XXXX-XXXX-XXXX</code>）是 <code>ANDROID_ID</code> 的另一个摘要。应用仅将该代码作为 <code>GET /license</code> 上的 <code>device</code> 查询参数发送，worker 回复该代码的许可证密钥，或回复尚无等待中的密钥。同一代码会放在购买链接上（<code>GET /buy?device=...</code>），以便结账绑定到此设备。worker 将该代码作为 <code>custom_data.device</code> 传给 Paddle，并且不会把 <code>ANDROID_ID</code> 发给 Paddle。</p>
+
+      <h2>付款</h2>
+      <p>Paddle 是记录商户（Merchant of Record），并在其页面上处理付款、税款和发票。我们不会收到您的卡号、卡有效期或卡安全码。当 Paddle 通知我们的 worker 某笔交易已付款时，worker 会核验 Paddle 的签名，并保存设备代码、刚刚创建的许可证密钥、Paddle 交易 id 以及密钥签发时间。即使 Paddle 在通知中包含其他账单字段，它也不会把卡号或电子邮箱复制进该记录。</p>
+
+      <h2>反馈表单</h2>
+      <p>本网站的反馈页可以把留言发送到我们的 Cloudflare Worker。表单收集留言、类别，以及您自愿填写的姓名、邮箱、手机型号和应用版本，并记录页面语言和时间。我们仅用这些内容阅读留言、改进应用，并在您提供邮箱时回复。记录保存在 Worker 的 KV 中。我们不存储 IP 地址。为限制垃圾提交，仅在一个小时时段内保存该地址的加盐单向哈希。您可以发送电子邮件至 <a href="mailto:aw0682282868@gmail.com">aw0682282868@gmail.com</a> 要求删除反馈留言。请不要在表单中发送敏感信息。</p>
+
+      <h2>我们不做的事</h2>
+      <ul>
+        <li>不录音、不上传、不收听音频。应用只改变其他应用是否可以播放音频。</li>
+        <li>没有分析库，也不跨应用和网站跟踪。</li>
+        <li>不出售个人数据。设备标识符不会与上述我们的许可证 worker 和 Paddle 之外的任何一方共享。</li>
+        <li>本网站不设置 cookie。除付款页外，页面不加载第三方脚本。付款页加载 Paddle 的结账脚本。反馈页把表单发送到我们的 Cloudflare Worker。</li>
+      </ul>
+      <p>与 worker 的连接会携带回复 HTTPS 所需的通常 IP 地址。worker 程序不会把该地址写入其存储记录。反馈频率限制只使用该地址的加盐哈希，而不保存地址本身。</p>
+
+      <h2>我们保存多久</h2>
+      <p>试用摘要和首次出现时间会一直保存，以便 24 小时试用不能通过重新安装重置。许可证记录会一直保存，以便可在该设备上恢复终身许可证。反馈留言会保存到我们删除为止。您可以发送电子邮件至 <a href="mailto:aw0682282868@gmail.com">aw0682282868@gmail.com</a>，要求删除您设备代码对应的试用摘要和许可证记录，或删除一条反馈留言。许可证记录被删除后，应用将无法再获取该密钥。</p>
+
+      <h2>联系</h2>
+      <p><a href="mailto:aw0682282868@gmail.com">aw0682282868@gmail.com</a></p>
+    </main>
+
+    <footer>
+      <nav>
+        <a href="index.html">产品</a>
+        <a href="terms.html">服务条款</a>
+        <a href="privacy.html">隐私政策</a>
+        <a href="refund.html">退款政策</a>
+        <a href="feedback.html">反馈与建议</a>
+      </nav>
+      <p>支持：<a href="mailto:aw0682282868@gmail.com">aw0682282868@gmail.com</a></p>
+      <p>MainSound (ГлавныйЗвук)，VYCanisMajoris</p>
+    </footer>
+  </div>
+</body>
+</html>

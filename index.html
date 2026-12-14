@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MainSound (ГлавныйЗвук) — per-app audio priority</title>
   <meta name="description" content="MainSound keeps one chosen Android app audible and mutes other apps. Android 11 or newer. Free 24-hour trial, then a $5.99 lifetime license.">
+  <link rel="canonical" href="https://alexwolf270380.github.io/mainsound/">
+  <link rel="alternate" hreflang="en" href="https://alexwolf270380.github.io/mainsound/">
+  <link rel="alternate" hreflang="ru" href="https://alexwolf270380.github.io/mainsound/ru/">
+  <link rel="alternate" hreflang="uk" href="https://alexwolf270380.github.io/mainsound/uk/">
+  <link rel="alternate" hreflang="zh-CN" href="https://alexwolf270380.github.io/mainsound/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://alexwolf270380.github.io/mainsound/">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,8 +22,18 @@
         <a href="terms.html">Terms</a>
         <a href="privacy.html">Privacy</a>
         <a href="refund.html">Refunds</a>
+        <a href="feedback.html">Feedback</a>
       </nav>
     </header>
+    <nav class="langs" aria-label="Language">
+      <a href="ru/index.html" hreflang="ru" lang="ru">Русский</a>
+      <span aria-hidden="true">|</span>
+      <a href="uk/index.html" hreflang="uk" lang="uk">Українська</a>
+      <span aria-hidden="true">|</span>
+      <span lang="en" aria-current="page">English</span>
+      <span aria-hidden="true">|</span>
+      <a href="zh/index.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+    </nav>
 
     <main>
       <h1>MainSound <span lang="ru">(ГлавныйЗвук)</span></h1>
@@ -42,11 +58,11 @@
         <p>One-time lifetime license, per device. After you pay, the license activates on that device automatically through Paddle.</p>
         <p class="ru" lang="ru">Сначала 24 часа полной работы бесплатно. Затем разовая лицензия навсегда — 5,99 USD на одно устройство. После оплаты лицензия на этом устройстве включается сразу и сама, через Paddle.</p>
         <div class="actions">
-          <!-- TODO_PADDLE_CHECKOUT: replace href="#buy" with the Paddle checkout URL before taking payment. In the app, Buy opens the worker /buy URL with this device's code so the license can be delivered automatically. -->
-          <a id="buy" class="button" href="#buy">Buy lifetime license — $5.99</a>
+          <a id="buy" class="button" href="https://github.com/AlexWolf270380/mainsound/releases/latest">Download the app</a>
         </div>
-        <p class="note">Buy inside the app so the license is tied to that device. This button is the public checkout placeholder until the Paddle link is connected.</p>
+        <p class="note">Download the app, then buy the license inside the app so it is tied to that device.</p>
       </div>
+      <p>The program was made by a serving member of the Armed Forces of Ukraine. By buying it, you directly support him.</p>
 
       <h2>System requirements</h2>
       <ul>
@@ -55,6 +71,18 @@
         <li>Developer Options must stay enabled while you use the app. Turning them off stops the local helper that mutes other apps.</li>
       </ul>
       <p class="ru" lang="ru">Нужен Android 11 или новее, пункт «Для разработчиков» и одноразовое сопряжение «Беспроводной отладки». «Для разработчиков» нельзя выключать, пока вы пользуетесь приложением: иначе локальный сервер останавливается.</p>
+
+      <h2>How to uninstall correctly / restore sound</h2>
+      <p>Before uninstalling, tap Exit in the app. If the app is already uninstalled and other apps are silent, install the app again, turn on Developer options, USB debugging and Wireless debugging as the in-app wizard says, tap Restore sound for all apps, then uninstall.</p>
+
+      <h2>Installation</h2>
+      <p>Download the APK from GitHub Releases and open the file to install the app. Android may ask to allow installing apps from this source — the browser or file manager you used. Allow installing apps for that source.</p>
+      <p>The app is not installed from Google Play, so Google Play Protect may show a dialog saying that the app is blocked to protect the device, or that the developer has not been checked by Play Protect. This is expected. To install, tap «More details», then tap «Install anyway».</p>
+      <figure class="install-shots">
+        <img src="img/play-protect-1.jpg" width="1080" height="1198" loading="lazy" alt="First Google Play Protect dialog: the app is blocked to protect the device. The More details expander is circled. The screenshot shows the Ukrainian interface.">
+        <img src="img/play-protect-2.jpg" width="1080" height="1406" loading="lazy" alt="Expanded Google Play Protect dialog. Install anyway is circled. The screenshot shows the Ukrainian interface.">
+        <figcaption class="note">The screenshots show the Ukrainian interface. The button names depend on the phone language.</figcaption>
+      </figure>
 
       <h2>Download</h2>
       <p>The Android package will be published on GitHub Releases. Until that address exists, the button below is a placeholder.</p>
@@ -69,6 +97,7 @@
         <a href="terms.html">Terms of Service</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="refund.html">Refund Policy</a>
+        <a href="feedback.html">Feedback</a>
       </nav>
       <p>Support: <a href="mailto:aw0682282868@gmail.com">aw0682282868@gmail.com</a></p>
       <p>MainSound (ГлавныйЗвук) by VYCanisMajoris</p>

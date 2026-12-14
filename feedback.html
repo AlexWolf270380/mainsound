@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feedback — MainSound (ГлавныйЗвук)</title>
+  <meta name="description" content="Send MainSound a bug report, a wish, or other feedback. No account is needed. An optional email is used only if we need to reply.">
+  <link rel="canonical" href="https://alexwolf270380.github.io/mainsound/feedback.html">
+  <link rel="alternate" hreflang="en" href="https://alexwolf270380.github.io/mainsound/feedback.html">
+  <link rel="alternate" hreflang="ru" href="https://alexwolf270380.github.io/mainsound/ru/feedback.html">
+  <link rel="alternate" hreflang="uk" href="https://alexwolf270380.github.io/mainsound/uk/feedback.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://alexwolf270380.github.io/mainsound/zh/feedback.html">
+  <link rel="alternate" hreflang="x-default" href="https://alexwolf270380.github.io/mainsound/feedback.html">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a class="brand" href="index.html">MainSound</a>
+      <nav>
+        <a href="index.html">Product</a>
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="refund.html">Refunds</a>
+        <a href="feedback.html">Feedback</a>
+      </nav>
+    </header>
+    <nav class="langs" aria-label="Language">
+      <a href="ru/feedback.html" hreflang="ru" lang="ru">Русский</a>
+      <span aria-hidden="true">|</span>
+      <a href="uk/feedback.html" hreflang="uk" lang="uk">Українська</a>
+      <span aria-hidden="true">|</span>
+      <span lang="en" aria-current="page">English</span>
+      <span aria-hidden="true">|</span>
+      <a href="zh/feedback.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+    </nav>
+
+    <main>
+      <h1>Feedback</h1>
+      <p class="sub">Send a bug report, a wish, or another note about MainSound. No account is required.</p>
+
+      <form id="feedback-form" class="feedback-form" novalidate
+            data-lang="en"
+            data-msg-success="Thank you. Your message was sent."
+            data-msg-empty="Please write a message before sending."
+            data-msg-invalid="Please check the form and try again."
+            data-msg-rate="Too many messages from this network. Please try again later."
+            data-msg-large="The message is too large to send."
+            data-msg-error="The message could not be sent. Please try again or email support.">
+        <label for="feedback-message">Message</label>
+        <textarea id="feedback-message" name="message" required maxlength="4000" rows="8"></textarea>
+        <p class="char-count" id="feedback-count">0 / 4000</p>
+
+        <label for="feedback-category">Category</label>
+        <select id="feedback-category" name="category">
+          <option value="bug">Bug</option>
+          <option value="wish">Wish</option>
+          <option value="other" selected>Other</option>
+        </select>
+
+        <label for="feedback-name">Name (optional)</label>
+        <input id="feedback-name" name="name" type="text" maxlength="80" autocomplete="name">
+
+        <label for="feedback-email">Email for a reply (optional)</label>
+        <input id="feedback-email" name="email" type="email" maxlength="120" autocomplete="email">
+
+        <label for="feedback-device">Phone model (optional)</label>
+        <input id="feedback-device" name="device" type="text" maxlength="80">
+
+        <label for="feedback-version">App version (optional)</label>
+        <input id="feedback-version" name="version" type="text" maxlength="40">
+
+        <div class="visually-hidden" aria-hidden="true">
+          <label for="website">Website</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="actions">
+          <button id="feedback-submit" class="button" type="submit">Send</button>
+        </div>
+        <p id="feedback-status" class="feedback-status" aria-live="polite"></p>
+      </form>
+
+      <p class="note">Email is optional and is used only to reply. Do not write personal data you do not want stored. Messages are stored on our Cloudflare Worker. Your IP address is not stored; only a salted hash is used to limit spam. See the <a href="privacy.html">Privacy Policy</a>.</p>
+      <noscript>
+        <p>This form needs JavaScript. You can also write to <a href="mailto:aw0682282868@gmail.com">aw0682282868@gmail.com</a>.</p>
+      </noscript>
+    </main>
+
+    <footer>
+      <nav>
+        <a href="terms.html">Terms of Service</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="refund.html">Refund Policy</a>
+        <a href="feedback.html">Feedback</a>
+      </nav>
+      <p>Support: <a href="mailto:aw0682282868@gmail.com">aw0682282868@gmail.com</a></p>
+      <p>MainSound (ГлавныйЗвук) by VYCanisMajoris</p>
+    </footer>
+  </div>
+  <script src="feedback.js"></script>
+</body>
+</html>

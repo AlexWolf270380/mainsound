@@ -4,6 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy — MainSound (ГлавныйЗвук)</title>
+  <meta name="description" content="How MainSound handles trial hashes, license codes, Paddle payments, and optional website feedback. No audio is recorded and personal data is not sold.">
+  <link rel="canonical" href="https://alexwolf270380.github.io/mainsound/privacy.html">
+  <link rel="alternate" hreflang="en" href="https://alexwolf270380.github.io/mainsound/privacy.html">
+  <link rel="alternate" hreflang="ru" href="https://alexwolf270380.github.io/mainsound/ru/privacy.html">
+  <link rel="alternate" hreflang="uk" href="https://alexwolf270380.github.io/mainsound/uk/privacy.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://alexwolf270380.github.io/mainsound/zh/privacy.html">
+  <link rel="alternate" hreflang="x-default" href="https://alexwolf270380.github.io/mainsound/privacy.html">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,12 +22,22 @@
         <a href="terms.html">Terms</a>
         <a href="privacy.html">Privacy</a>
         <a href="refund.html">Refunds</a>
+        <a href="feedback.html">Feedback</a>
       </nav>
     </header>
+    <nav class="langs" aria-label="Language">
+      <a href="ru/privacy.html" hreflang="ru" lang="ru">Русский</a>
+      <span aria-hidden="true">|</span>
+      <a href="uk/privacy.html" hreflang="uk" lang="uk">Українська</a>
+      <span aria-hidden="true">|</span>
+      <span lang="en" aria-current="page">English</span>
+      <span aria-hidden="true">|</span>
+      <a href="zh/privacy.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+    </nav>
 
     <main>
       <h1>Privacy Policy</h1>
-      <p class="sub">MainSound (ГлавныйЗвук) by VYCanisMajoris. Last updated 11 December 2026.</p>
+      <p class="sub">MainSound (ГлавныйЗвук) by VYCanisMajoris. Last updated 14 December 2026.</p>
       <p class="ru" lang="ru">Приложение не отправляет сам ANDROID_ID, не записывает звук и не продаёт данные. На сервер уходят только идентификаторы, посчитанные из ANDROID_ID: хеш для пробных 24 часов и код устройства для лицензии. Оплату принимает Paddle. Текст ниже на английском.</p>
 
       <h2>Who we are</h2>
@@ -38,17 +55,20 @@
       <h2>Payment</h2>
       <p>Paddle is the Merchant of Record and processes payment, taxes, and invoices on their pages. We do not receive your card number, card expiry, or card security code. When Paddle notifies our worker that a transaction is paid, the worker checks Paddle’s signature and keeps the device code, the license key it just created, the Paddle transaction id, and the time the key was issued. It does not copy a card number or an email address into that record, even if Paddle includes other billing fields in the notification.</p>
 
+      <h2>Feedback form</h2>
+      <p>The feedback page on this website can send a message to our Cloudflare Worker. The form collects the message, the category, and, if you fill them in, your name, email, phone model, and app version. It also records the page language and the time. We use this only to read the note, improve the app, and, if you gave an email, to reply. The records stay in the Worker KV store. The IP address is not stored. A salted one-way hash of the address is kept for one hour-bucket only, to limit spam. You may ask us to delete a feedback message by emailing <a href="mailto:aw0682282868@gmail.com">aw0682282868@gmail.com</a>. Do not send sensitive information in the form.</p>
+
       <h2>What we do not do</h2>
       <ul>
         <li>No audio recording, upload, or listening. The app only changes whether other apps may play audio.</li>
         <li>No analytics library and no tracking across apps and websites.</li>
         <li>No sale of personal data. The device identifiers are not shared except with our license worker and with Paddle, as described above.</li>
-        <li>This website is static. It sets no cookies and loads no third-party scripts.</li>
+        <li>This website sets no cookies. Pages other than payment load no third-party scripts. The payment page loads Paddle’s checkout script. The feedback page sends the form to our Cloudflare Worker.</li>
       </ul>
-      <p>A connection to the worker carries the usual IP address needed to answer HTTPS. The worker program does not write that address into its stored records.</p>
+      <p>A connection to the worker carries the usual IP address needed to answer HTTPS. The worker program does not write that address into its stored records. Feedback rate limiting uses only a salted hash of the address, not the address itself.</p>
 
       <h2>How long we keep it</h2>
-      <p>The trial digest and first-seen time stay so the 24-hour trial cannot be reset by reinstalling. The license record stays so the lifetime license can be restored on that device. You may ask us to delete the trial digest and the license record for your device code by emailing <a href="mailto:aw0682282868@gmail.com">aw0682282868@gmail.com</a> with that code. A deleted license record means the app can no longer fetch that key.</p>
+      <p>The trial digest and first-seen time stay so the 24-hour trial cannot be reset by reinstalling. The license record stays so the lifetime license can be restored on that device. Feedback messages stay until we delete them. You may ask us to delete the trial digest and the license record for your device code, or a feedback message, by emailing <a href="mailto:aw0682282868@gmail.com">aw0682282868@gmail.com</a>. A deleted license record means the app can no longer fetch that key.</p>
 
       <h2>Contact</h2>
       <p><a href="mailto:aw0682282868@gmail.com">aw0682282868@gmail.com</a></p>
@@ -60,6 +80,7 @@
         <a href="terms.html">Terms of Service</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="refund.html">Refund Policy</a>
+        <a href="feedback.html">Feedback</a>
       </nav>
       <p>Support: <a href="mailto:aw0682282868@gmail.com">aw0682282868@gmail.com</a></p>
       <p>MainSound (ГлавныйЗвук) by VYCanisMajoris</p>

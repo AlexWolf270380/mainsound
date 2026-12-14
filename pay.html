@@ -1,9 +1,16 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Оплата — MainSound (ГлавныйЗвук)</title>
+  <title>Payment — MainSound (ГлавныйЗвук)</title>
+  <meta name="description" content="Pay for a MainSound lifetime license through Paddle. Start checkout from the app so the license stays tied to that Android device.">
+  <link rel="canonical" href="https://alexwolf270380.github.io/mainsound/pay.html">
+  <link rel="alternate" hreflang="en" href="https://alexwolf270380.github.io/mainsound/pay.html">
+  <link rel="alternate" hreflang="ru" href="https://alexwolf270380.github.io/mainsound/ru/pay.html">
+  <link rel="alternate" hreflang="uk" href="https://alexwolf270380.github.io/mainsound/uk/pay.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://alexwolf270380.github.io/mainsound/zh/pay.html">
+  <link rel="alternate" hreflang="x-default" href="https://alexwolf270380.github.io/mainsound/pay.html">
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 </head>
@@ -16,27 +23,37 @@
         <a href="terms.html">Terms</a>
         <a href="privacy.html">Privacy</a>
         <a href="refund.html">Refunds</a>
+        <a href="feedback.html">Feedback</a>
       </nav>
     </header>
+    <nav class="langs" aria-label="Language">
+      <a href="ru/pay.html" hreflang="ru" lang="ru">Русский</a>
+      <span aria-hidden="true">|</span>
+      <a href="uk/pay.html" hreflang="uk" lang="uk">Українська</a>
+      <span aria-hidden="true">|</span>
+      <span lang="en" aria-current="page">English</span>
+      <span aria-hidden="true">|</span>
+      <a href="zh/pay.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+    </nav>
 
     <main>
-      <h1>Оплата лицензии <span lang="ru">MainSound (ГлавныйЗвук)</span></h1>
+      <h1>License payment <span lang="ru">MainSound (ГлавныйЗвук)</span></h1>
 
       <div class="card" id="state-checkout" hidden>
-        <p>Открываем форму оплаты Paddle. Если она не появилась, обновите страницу.</p>
+        <p>Opening the Paddle payment form. If it does not appear, refresh the page.</p>
       </div>
 
       <div class="card" id="state-done" hidden>
-        <p>Оплата прошла. Вернитесь в приложение — ключ активируется автоматически.</p>
+        <p>Payment went through. Return to the app — the key activates automatically.</p>
       </div>
 
       <div class="card" id="state-none" hidden>
-        <p>Лицензия покупается из самого приложения MainSound: откройте приложение и нажмите кнопку «Купить» на экране блокировки.</p>
+        <p>The license is bought from the MainSound app itself: open the app and tap Buy on the lock screen.</p>
         <div class="actions">
-          <a class="button" href="index.html">На главную страницу</a>
+          <a class="button" href="index.html">Back to the home page</a>
         </div>
       </div>
-      <noscript><p>Для оплаты включите JavaScript в браузере.</p></noscript>
+      <noscript><p>Enable JavaScript in the browser to pay.</p></noscript>
     </main>
 
     <footer>
@@ -44,6 +61,7 @@
         <a href="terms.html">Terms of Service</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="refund.html">Refund Policy</a>
+        <a href="feedback.html">Feedback</a>
       </nav>
       <p>Support: <a href="mailto:aw0682282868@gmail.com">aw0682282868@gmail.com</a></p>
       <p>MainSound (ГлавныйЗвук) by VYCanisMajoris</p>
@@ -52,6 +70,12 @@
 
   <script>
     (function () {
+      var q = window.location.search;
+      if (q) {
+        document.querySelectorAll(".langs a").forEach(function (a) {
+          a.href = a.getAttribute("href") + q;
+        });
+      }
       var hasTxn = new URLSearchParams(window.location.search).has("_ptxn");
       function show(id) {
         ["state-checkout", "state-done", "state-none"].forEach(function (s) {
@@ -61,7 +85,7 @@
       show(hasTxn ? "state-checkout" : "state-none");
       Paddle.Initialize({
         token: "live_355fa0f3201a29c1266550d0747",
-        checkout: { settings: { locale: "ru" } },
+        checkout: { settings: { locale: "en" } },
         eventCallback: function (data) {
           if (data.name === "checkout.completed") {
             show("state-done");
