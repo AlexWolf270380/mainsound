@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>如果其他应用没有声音了 — MainSound (ГлавныйЗвук)</title>
+  <meta name="description" content="MainSound 静音其他应用后，如何恢复 Android 上其他应用的声音。请用“卸载应用”卸载，或在电脑上通过 adb 恢复 PLAY_AUDIO 和 TAKE_AUDIO_FOCUS。">
+  <link rel="canonical" href="https://alexwolf270380.github.io/mainsound/zh/recovery.html">
+  <link rel="alternate" hreflang="en" href="https://alexwolf270380.github.io/mainsound/recovery.html">
+  <link rel="alternate" hreflang="ru" href="https://alexwolf270380.github.io/mainsound/ru/recovery.html">
+  <link rel="alternate" hreflang="uk" href="https://alexwolf270380.github.io/mainsound/uk/recovery.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://alexwolf270380.github.io/mainsound/zh/recovery.html">
+  <link rel="alternate" hreflang="x-default" href="https://alexwolf270380.github.io/mainsound/recovery.html">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a class="brand" href="index.html">MainSound</a>
+      <nav>
+        <a href="index.html">产品</a>
+        <a href="terms.html">条款</a>
+        <a href="privacy.html">隐私</a>
+        <a href="refund.html">退款</a>
+        <a href="feedback.html">反馈与建议</a>
+        <a href="recovery.html">没有声音？</a>
+      </nav>
+    </header>
+    <nav class="langs" aria-label="语言">
+      <a href="../ru/recovery.html" hreflang="ru" lang="ru">Русский</a>
+      <span aria-hidden="true">|</span>
+      <a href="../uk/recovery.html" hreflang="uk" lang="uk">Українська</a>
+      <span aria-hidden="true">|</span>
+      <a href="../recovery.html" hreflang="en" lang="en">English</a>
+      <span aria-hidden="true">|</span>
+      <span lang="zh-CN" aria-current="page">中文</span>
+    </nav>
+
+    <main>
+      <h1>如果其他应用没有声音了</h1>
+      <p class="sub">MainSound (ГлавныйЗвук)，VYCanisMajoris。本页是其他应用没有声音时的常见问题说明。</p>
+
+      <h2 id="no-sound">如果其他应用没有声音了</h2>
+      <p>MainSound 通过把 PLAY_AUDIO 和 TAKE_AUDIO_FOCUS 设为 ignore 来静音其他应用。Android 会保存这些 AppOps 设置。它们在卸载应用、重启和强制停止之后仍然保留。助手服务器在应用被卸载或结束后也会自行恢复它们，但如果助手没有在运行，这些设置会留下。恢复必须写回原来的模式。普通应用的原来模式是 allow。</p>
+
+      <h3>常规方法</h3>
+      <ol>
+        <li>重新安装程序。如果出现 Google Play 保护机制，请按产品页的<a href="index.html">安装</a>一节操作。</li>
+        <li>按设置说明启动服务：
+          <ol>
+            <li>打开“开发者选项”：设置 → 关于手机 → 连续点“OS 版本”或“MIUI 版本”/“HyperOS 版本”七次，直到出现您已成为开发者的提示。</li>
+            <li>在开发者选项中打开“USB 调试”和“无线调试”。两项都必须打开。</li>
+            <li>点“启动”。打开“USB 调试”和“无线调试”，然后点“使用配对码配对设备”。手机显示代码后，把 6 位数字填入“输入代码”通知或应用。</li>
+          </ol>
+        </li>
+        <li>点“恢复所有应用的声音”。</li>
+        <li>等到出现确认消息“恢复所有应用的声音”。检查被静音的应用是否又能播放。</li>
+      </ol>
+
+      <h3>如何正确卸载</h3>
+      <p>请用“卸载应用”，不要直接用 Android 的卸载。“卸载应用”会先把声音还给所有应用，停止助手，然后才打开系统卸载对话框。它位于“退出”正下方。</p>
+      <p>AppOps 设置在应用卸载后仍然保留。如果助手没有在运行，被静音的应用在程序删除后可能继续没有声音。旧版本要求先点“退出”。“退出”也会恢复声音。推荐使用“卸载应用”。</p>
+
+      <h3>没有应用时的备用方法：在电脑上用 adb</h3>
+      <p>可以在电脑上用 adb 恢复声音。必须打开“USB 调试”，并且电脑已被授权。adb 来自 Android SDK platform-tools。不需要重启。</p>
+      <p>列出受影响的应用。每条命令每行打印一个软件包名；如果没有，则打印 “No operations.” 或什么都不打印：</p>
+      <pre><code>adb shell cmd appops query-op PLAY_AUDIO ignore
+adb shell cmd appops query-op PLAY_AUDIO default
+adb shell cmd appops query-op TAKE_AUDIO_FOCUS ignore
+adb shell cmd appops query-op TAKE_AUDIO_FOCUS default</code></pre>
+      <p>逐个恢复软件包。把 &lt;package&gt; 换成列表中的名称：</p>
+      <pre><code>adb shell cmd appops set &lt;package&gt; PLAY_AUDIO allow
+adb shell cmd appops set &lt;package&gt; TAKE_AUDIO_FOCUS allow</code></pre>
+      <p>循环写法（单引号用于避免电脑命令行展开命令；已在 PowerShell 中测试）：</p>
+      <pre><code>adb shell 'for p in $(cmd appops query-op PLAY_AUDIO ignore; cmd appops query-op PLAY_AUDIO default); do cmd appops set $p PLAY_AUDIO allow; done'
+adb shell 'for p in $(cmd appops query-op TAKE_AUDIO_FOCUS ignore; cmd appops query-op TAKE_AUDIO_FOCUS default); do cmd appops set $p TAKE_AUDIO_FOCUS allow; done'</code></pre>
+      <p>如果输出是 “No operations.”，循环会打印无害的 “Error: No UID for ...” 行。</p>
+      <p><strong>不要使用 default。在部分手机上（例如 HyperOS）它会写入明确的 default，从而挡住声音：焦点请求会被拒绝。请使用 allow。</strong></p>
+    </main>
+
+    <footer>
+      <nav>
+        <a href="index.html">产品</a>
+        <a href="terms.html">服务条款</a>
+        <a href="privacy.html">隐私政策</a>
+        <a href="refund.html">退款政策</a>
+        <a href="feedback.html">反馈与建议</a>
+        <a href="recovery.html">没有声音？</a>
+      </nav>
+      <p>支持：<a href="mailto:aw0682282868@gmail.com">aw0682282868@gmail.com</a></p>
+      <p>MainSound (ГлавныйЗвук)，VYCanisMajoris</p>
+    </footer>
+  </div>
+</body>
+</html>

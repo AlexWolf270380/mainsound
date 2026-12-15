@@ -217,4 +217,40 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://alexwolf270380.github.io/mainsound/zh/feedback.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://alexwolf270380.github.io/mainsound/feedback.html"/>
   </url>
+  <url>
+    <loc>https://alexwolf270380.github.io/mainsound/recovery.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alexwolf270380.github.io/mainsound/recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://alexwolf270380.github.io/mainsound/ru/recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://alexwolf270380.github.io/mainsound/uk/recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://alexwolf270380.github.io/mainsound/zh/recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alexwolf270380.github.io/mainsound/recovery.html"/>
+  </url>
+  <url>
+    <loc>https://alexwolf270380.github.io/mainsound/ru/recovery.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alexwolf270380.github.io/mainsound/recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://alexwolf270380.github.io/mainsound/ru/recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://alexwolf270380.github.io/mainsound/uk/recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://alexwolf270380.github.io/mainsound/zh/recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alexwolf270380.github.io/mainsound/recovery.html"/>
+  </url>
+  <url>
+    <loc>https://alexwolf270380.github.io/mainsound/uk/recovery.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alexwolf270380.github.io/mainsound/recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://alexwolf270380.github.io/mainsound/ru/recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://alexwolf270380.github.io/mainsound/uk/recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://alexwolf270380.github.io/mainsound/zh/recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alexwolf270380.github.io/mainsound/recovery.html"/>
+  </url>
+  <url>
+    <loc>https://alexwolf270380.github.io/mainsound/zh/recovery.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alexwolf270380.github.io/mainsound/recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://alexwolf270380.github.io/mainsound/ru/recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://alexwolf270380.github.io/mainsound/uk/recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://alexwolf270380.github.io/mainsound/zh/recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alexwolf270380.github.io/mainsound/recovery.html"/>
+  </url>
 </urlset>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>If other apps lost their sound — MainSound (ГлавныйЗвук)</title>
+  <meta name="description" content="Restore sound in other Android apps after MainSound muted them. Uninstall with Uninstall app, or restore PLAY_AUDIO and TAKE_AUDIO_FOCUS from a PC with adb.">
+  <link rel="canonical" href="https://alexwolf270380.github.io/mainsound/recovery.html">
+  <link rel="alternate" hreflang="en" href="https://alexwolf270380.github.io/mainsound/recovery.html">
+  <link rel="alternate" hreflang="ru" href="https://alexwolf270380.github.io/mainsound/ru/recovery.html">
+  <link rel="alternate" hreflang="uk" href="https://alexwolf270380.github.io/mainsound/uk/recovery.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://alexwolf270380.github.io/mainsound/zh/recovery.html">
+  <link rel="alternate" hreflang="x-default" href="https://alexwolf270380.github.io/mainsound/recovery.html">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a class="brand" href="index.html">MainSound</a>
+      <nav>
+        <a href="index.html">Product</a>
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="refund.html">Refunds</a>
+        <a href="feedback.html">Feedback</a>
+        <a href="recovery.html">No sound?</a>
+      </nav>
+    </header>
+    <nav class="langs" aria-label="Language">
+      <a href="ru/recovery.html" hreflang="ru" lang="ru">Русский</a>
+      <span aria-hidden="true">|</span>
+      <a href="uk/recovery.html" hreflang="uk" lang="uk">Українська</a>
+      <span aria-hidden="true">|</span>
+      <span lang="en" aria-current="page">English</span>
+      <span aria-hidden="true">|</span>
+      <a href="zh/recovery.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+    </nav>
+
+    <main>
+      <h1>If other apps lost their sound</h1>
+      <p class="sub">MainSound (ГлавныйЗвук) by VYCanisMajoris. This page is the FAQ for lost sound in other apps.</p>
+
+      <h2 id="no-sound">If other apps lost their sound</h2>
+      <p>MainSound mutes other apps by setting PLAY_AUDIO and TAKE_AUDIO_FOCUS to ignore. Android stores these AppOps settings. They survive app removal, reboot and force stop. The helper server also restores them itself after the app was uninstalled or killed, but if the helper is not running they stay. Restoring must put back the original mode. For normal apps that mode is allow.</p>
+
+      <h3>Normal way</h3>
+      <ol>
+        <li>Install the program again. If Google Play Protect appears, follow the <a href="index.html">Installation</a> section on the product page.</li>
+        <li>Start the service as in the setup instructions:
+          <ol>
+            <li>Turn on Developer options: Settings → About phone → tap OS version or MIUI version / HyperOS version seven times, until a message says you are a developer.</li>
+            <li>In Developer options turn on USB debugging and Wireless debugging. Both items must be on.</li>
+            <li>Tap Start. Turn on both USB debugging and Wireless debugging, then tap Pair device with pairing code. When the phone shows the code, type the 6 digits in the Enter code notification or in the app.</li>
+          </ol>
+        </li>
+        <li>Tap Restore sound for all apps.</li>
+        <li>Wait for the confirmation message Restore sound for all apps. Check that a muted app plays again.</li>
+      </ol>
+
+      <h3>How to uninstall correctly</h3>
+      <p>Use Uninstall app, not the Android uninstall directly. Uninstall app first returns the sound to all apps, stops the helper, and only then opens the system uninstall dialog. It sits directly under Exit.</p>
+      <p>AppOps settings outlive the app. If the helper is not running, muted apps can stay silent after the program is removed. Older versions asked to tap Exit first. Exit also restores sound. Uninstall app is the recommended way.</p>
+
+      <h3>Advanced fallback without the app</h3>
+      <p>You can restore sound from a PC with adb. USB debugging must be on and the PC authorized. adb comes from Android SDK platform-tools. A reboot is not needed.</p>
+      <p>List affected apps. Each command prints one package name per line, or "No operations." / nothing when none:</p>
+      <pre><code>adb shell cmd appops query-op PLAY_AUDIO ignore
+adb shell cmd appops query-op PLAY_AUDIO default
+adb shell cmd appops query-op TAKE_AUDIO_FOCUS ignore
+adb shell cmd appops query-op TAKE_AUDIO_FOCUS default</code></pre>
+      <p>Restore each package. Replace &lt;package&gt; with a name from the list:</p>
+      <pre><code>adb shell cmd appops set &lt;package&gt; PLAY_AUDIO allow
+adb shell cmd appops set &lt;package&gt; TAKE_AUDIO_FOCUS allow</code></pre>
+      <p>Loop version (single quotes so the PC shell does not expand it; tested in PowerShell):</p>
+      <pre><code>adb shell 'for p in $(cmd appops query-op PLAY_AUDIO ignore; cmd appops query-op PLAY_AUDIO default); do cmd appops set $p PLAY_AUDIO allow; done'
+adb shell 'for p in $(cmd appops query-op TAKE_AUDIO_FOCUS ignore; cmd appops query-op TAKE_AUDIO_FOCUS default); do cmd appops set $p TAKE_AUDIO_FOCUS allow; done'</code></pre>
+      <p>If the output is "No operations." the loop prints harmless "Error: No UID for ..." lines.</p>
+      <p><strong>Do not use default. On some phones (for example HyperOS) it stores an explicit default that blocks sound: focus requests are rejected. Use allow.</strong></p>
+    </main>
+
+    <footer>
+      <nav>
+        <a href="index.html">Product</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="refund.html">Refund Policy</a>
+        <a href="feedback.html">Feedback</a>
+        <a href="recovery.html">No sound?</a>
+      </nav>
+      <p>Support: <a href="mailto:aw0682282868@gmail.com">aw0682282868@gmail.com</a></p>
+      <p>MainSound (ГлавныйЗвук) by VYCanisMajoris</p>
+    </footer>
+  </div>
+</body>
+</html>

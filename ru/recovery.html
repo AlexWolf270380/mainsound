@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Если пропал звук в других приложениях — MainSound (ГлавныйЗвук)</title>
+  <meta name="description" content="Как вернуть звук другим приложениям Android после глушения в MainSound. Удаляйте программу кнопкой «Удалить программу» или восстановите PLAY_AUDIO и TAKE_AUDIO_FOCUS с компьютера через adb.">
+  <link rel="canonical" href="https://alexwolf270380.github.io/mainsound/ru/recovery.html">
+  <link rel="alternate" hreflang="en" href="https://alexwolf270380.github.io/mainsound/recovery.html">
+  <link rel="alternate" hreflang="ru" href="https://alexwolf270380.github.io/mainsound/ru/recovery.html">
+  <link rel="alternate" hreflang="uk" href="https://alexwolf270380.github.io/mainsound/uk/recovery.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://alexwolf270380.github.io/mainsound/zh/recovery.html">
+  <link rel="alternate" hreflang="x-default" href="https://alexwolf270380.github.io/mainsound/recovery.html">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a class="brand" href="index.html">MainSound</a>
+      <nav>
+        <a href="index.html">Продукт</a>
+        <a href="terms.html">Условия</a>
+        <a href="privacy.html">Конфиденциальность</a>
+        <a href="refund.html">Возврат</a>
+        <a href="feedback.html">Отзывы и пожелания</a>
+        <a href="recovery.html">Если пропал звук</a>
+      </nav>
+    </header>
+    <nav class="langs" aria-label="Язык">
+      <span lang="ru" aria-current="page">Русский</span>
+      <span aria-hidden="true">|</span>
+      <a href="../uk/recovery.html" hreflang="uk" lang="uk">Українська</a>
+      <span aria-hidden="true">|</span>
+      <a href="../recovery.html" hreflang="en" lang="en">English</a>
+      <span aria-hidden="true">|</span>
+      <a href="../zh/recovery.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+    </nav>
+
+    <main>
+      <h1>Если пропал звук в других приложениях</h1>
+      <p class="sub">MainSound (ГлавныйЗвук), VYCanisMajoris. Эта страница — ответы на вопросы, если пропал звук в других приложениях.</p>
+
+      <h2 id="no-sound">Если пропал звук в других приложениях</h2>
+      <p>MainSound глушит другие приложения, ставя PLAY_AUDIO и TAKE_AUDIO_FOCUS в ignore. Android хранит эти настройки AppOps. Они переживают удаление приложения, перезагрузку и принудительную остановку. Сервер-помощник сам возвращает их после удаления или убийства приложения, но если помощник не запущен, настройки остаются. Восстановление должно вернуть исходный режим. У обычных приложений это allow.</p>
+
+      <h3>Обычный способ</h3>
+      <ol>
+        <li>Установите программу снова. Если появится Google Play Защита, следуйте разделу <a href="index.html">Установка</a> на странице продукта.</li>
+        <li>Запустите службу так же, как в инструкции по настройке:
+          <ol>
+            <li>Включите «Для разработчиков»: Настройки → О телефоне → семь раз нажмите «Версия ОС» или «Версия MIUI» / «Версия HyperOS», пока не появится сообщение, что вы стали разработчиком.</li>
+            <li>В параметрах разработчика включите «Отладка по USB» и «Беспроводная отладка». Оба пункта должны быть включены.</li>
+            <li>Нажмите «Запустить». Включите оба: «Отладка по USB» и «Беспроводная отладка», затем нажмите «Сопряжение устройства с помощью кода». Когда телефон покажет код, впишите 6 цифр в уведомление «Введите код» или в приложение.</li>
+          </ol>
+        </li>
+        <li>Нажмите «Восстановить звук всех приложений».</li>
+        <li>Дождитесь сообщения «Восстановление звука всех приложений». Проверьте, что заглушенное приложение снова играет.</li>
+      </ol>
+
+      <h3>Как правильно удалить программу</h3>
+      <p>Пользуйтесь кнопкой «Удалить программу», а не удалением Android напрямую. «Удалить программу» сначала возвращает звук всем приложениям, останавливает помощник и только потом открывает системный диалог удаления. Кнопка стоит сразу под «Выход».</p>
+      <p>Настройки AppOps переживают удаление приложения. Если помощник не запущен, заглушенные приложения могут остаться без звука после удаления программы. Старые версии просили сначала нажать «Выход». «Выход» тоже возвращает звук. Рекомендуемый способ — «Удалить программу».</p>
+
+      <h3>Запасной способ без приложения, через adb с компьютера</h3>
+      <p>Звук можно вернуть с компьютера через adb. «Отладка по USB» должна быть включена, компьютер должен быть авторизован. adb берётся из Android SDK platform-tools. Перезагрузка не нужна.</p>
+      <p>Список затронутых приложений. Каждая команда печатает одно имя пакета в строке либо «No operations.» / ничего, если таких нет:</p>
+      <pre><code>adb shell cmd appops query-op PLAY_AUDIO ignore
+adb shell cmd appops query-op PLAY_AUDIO default
+adb shell cmd appops query-op TAKE_AUDIO_FOCUS ignore
+adb shell cmd appops query-op TAKE_AUDIO_FOCUS default</code></pre>
+      <p>Восстановите каждый пакет. Замените &lt;package&gt; именем из списка:</p>
+      <pre><code>adb shell cmd appops set &lt;package&gt; PLAY_AUDIO allow
+adb shell cmd appops set &lt;package&gt; TAKE_AUDIO_FOCUS allow</code></pre>
+      <p>Вариант циклом (одинарные кавычки, чтобы оболочка компьютера не раскрывала команду; проверено в PowerShell):</p>
+      <pre><code>adb shell 'for p in $(cmd appops query-op PLAY_AUDIO ignore; cmd appops query-op PLAY_AUDIO default); do cmd appops set $p PLAY_AUDIO allow; done'
+adb shell 'for p in $(cmd appops query-op TAKE_AUDIO_FOCUS ignore; cmd appops query-op TAKE_AUDIO_FOCUS default); do cmd appops set $p TAKE_AUDIO_FOCUS allow; done'</code></pre>
+      <p>Если вывод «No operations.», цикл печатает безвредные строки «Error: No UID for ...».</p>
+      <p><strong>Не используйте default. На некоторых телефонах (например HyperOS) он записывает явный default, который блокирует звук: запросы фокуса отклоняются. Используйте allow.</strong></p>
+    </main>
+
+    <footer>
+      <nav>
+        <a href="index.html">Продукт</a>
+        <a href="terms.html">Условия использования</a>
+        <a href="privacy.html">Политика конфиденциальности</a>
+        <a href="refund.html">Политика возврата</a>
+        <a href="feedback.html">Отзывы и пожелания</a>
+        <a href="recovery.html">Если пропал звук</a>
+      </nav>
+      <p>Поддержка: <a href="mailto:aw0682282868@gmail.com">aw0682282868@gmail.com</a></p>
+      <p>MainSound (ГлавныйЗвук), VYCanisMajoris</p>
+    </footer>
+  </div>
+</body>
+</html>
