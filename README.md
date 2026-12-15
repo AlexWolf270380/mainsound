@@ -1,23 +1,16 @@
-# Publish the MainSound site
+# MainSound (ГлавныйЗвук)
 
-GitHub Pages, from this folder, on branch `main`:
+Android 11+ utility for per-app audio priority. Pick one app — an audiobook, a podcast or music — and MainSound mutes audio from the other apps (Android AppOps through wireless debugging). No root. Nothing is recorded.
 
-1. Push the repository to GitHub, account `AlexWolf270380` (public release repo planned: `AlexWolf270380/mainsound`).
-2. In the repository: Settings → Pages → Build and deployment → Deploy from a branch.
-3. Branch: `main`. Folder: `/docs`. Save.
-4. `docs/.nojekyll` is already here, so Pages serves the HTML as-is and does not run Jekyll.
+Утилита для Android 11 и новее: одно выбранное приложение остаётся слышимым, звук остальных приглушается. Root не нужен.
 
-The site URL will be `https://alexwolf270380.github.io/mainsound/` if the repo is named `mainsound`. Open `index.html`, `terms.html`, `privacy.html`, and `refund.html`, and click every footer link before sending the URL to Paddle.
+- Website / Сайт: https://alexwolf270380.github.io/mainsound/
+- Download / Скачать: https://github.com/AlexWolf270380/mainsound/releases/latest
+- If other apps lost their sound / Если пропал звук: https://alexwolf270380.github.io/mainsound/recovery.html
+- Free 24-hour trial, then a one-time $5.99 lifetime license per device.
+- Author: VYCanisMajoris
 
-Do not submit the site until the placeholders below are replaced. Search the repo for each token.
+Keywords: mute other apps on Android, mute the sound of other apps, app that mutes other apps, per-app audio priority, keep an audiobook or music audible. MainSound mutes the sound of other apps as a whole, so audio those apps play, including the sound of ads in them, is muted too. It does not remove ads or block them from being shown.
 
-| Placeholder | Where it occurs |
-| --- | --- |
-| `TODO_GITHUB_RELEASES_URL` | `docs/index.html` — HTML comment above the download link, and the visible download link text. `href` is `#download` until replaced. |
-| `TODO_SUPPORT_EMAIL` | `docs/index.html` footer. `docs/terms.html` contact paragraph and footer. `docs/privacy.html` “Who we are”, the retention paragraph, the Contact section, and the footer. `docs/refund.html` “How to ask” and footer. Each one is a `mailto:` link whose text is the token. |
-| `TODO_PADDLE_CHECKOUT` | `docs/index.html` — HTML comment above the buy link. The link is `href="#buy"` until that comment’s URL replaces it. |
-| `TODO_GITHUB_USERNAME` | Filled: GitHub account is `AlexWolf270380`. |
+Ключевые слова: глушить звук других приложений, отключить звук других приложений на андроид, приоритет звука одного приложения, чтобы аудиокнига или музыка оставались слышны. Программа глушит звук других приложений целиком, поэтому звук рекламы в них тоже глушится. Саму рекламу она не удаляет и не блокирует её показ.
 
-The buy link stays a placeholder on purpose. In the app, Buy opens the worker `/buy` URL with the device code. A public checkout that does not receive that code cannot attach the license to the phone. Point `TODO_PADDLE_CHECKOUT` at the live checkout only after that hand-off is decided.
-
-No APK is published from this folder.
